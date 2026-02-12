@@ -16,5 +16,20 @@
   </div>
 
   <script src="no.js"></script>
+  <script>
+  // If the user tries to navigate back or reload, reset to index
+  window.addEventListener("pageshow", (event) => {
+    // If loaded from back/forward cache
+    if (event.persisted) {
+      window.location.replace("index.html");
+    }
+  });
+
+  // Disable back navigation completely
+  history.replaceState(null, "", location.href);
+  window.addEventListener("popstate", () => {
+    window.location.replace("index.html");
+  });
+</script>
 </body>
 </html>
