@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Valentine?</title>
+  <link rel="stylesheet" href="step1.css">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+
+<body>
+
+    <div id="intro-overlay">
+        <div class="intro-modal">
+            <button class="close-btn" aria-label="Close">×</button>
+
+            <h1>Security Verification Required</h1>
+
+            <p>
+            Thank you for accepting the Valentine’s invitation<br><br>
+            Before access can be granted, we need to run a few
+            security checks to confirm you are the intended receiver.
+            </p>
+
+            <p>
+            There are 3 total checks<br><br>
+            Mistakes will require a system reset
+            </p>
+        </div>
+    </div>
+
+  <h1 class="title">Step One: Kowledge Verification</h1>
+  <p class="subtitle">
+    Please select the correct answers for all questions
+  </p>
+
+  <div class="questions-container">
+
+    <!-- Question 1 -->
+    <div class="question-card" data-correct="C">
+      <h2>What is our anniversary?</h2>
+      <div class="options">
+        <div class="option" data-choice="A">A. 03/03/2025</div>
+        <div class="option" data-choice="B">B. 03/05/2025</div>
+        <div class="option" data-choice="C">C. 05/03/2025</div>
+        <div class="option" data-choice="D">D. 05/05/2025</div>
+      </div>
+    </div>
+
+    <!-- Question 2 -->
+    <div class="question-card" data-correct="D">
+      <h2>Where was our first date?</h2>
+      <div class="options">
+        <div class="option" data-choice="A">A. Domani Pizzeria</div>
+        <div class="option" data-choice="B">B. La Pasta Seattle</div>
+        <div class="option" data-choice="C">C. Messina Italian Kitchen</div>
+        <div class="option" data-choice="D">D. Via Tribunali</div>
+      </div>
+    </div>
+
+    <!-- Question 3 -->
+    <div class="question-card" data-correct="D">
+      <h2>How many times have we crossed the US/Canadian border together?</h2>
+      <div class="options">
+        <div class="option" data-choice="A">A. 2</div>
+        <div class="option" data-choice="B">B. 3</div>
+        <div class="option" data-choice="C">C. 4</div>
+        <div class="option" data-choice="D">D. 6</div>
+      </div>
+    </div>
+
+    <!-- Question 4 -->
+    <div class="question-card" data-correct="B">
+      <h2>Which movie have we NOT seen together?</h2>
+      <div class="options">
+        <div class="option" data-choice="A">A. How to Train Your Dragon</div>
+        <div class="option" data-choice="B">B. Cars 3</div>
+        <div class="option" data-choice="C">C. The Strangers</div>
+        <div class="option" data-choice="D">D. Life Itself</div>
+      </div>
+    </div>
+
+    <!-- Question 5 -->
+    <div class="question-card" data-correct="A">
+      <h2>Which class did only one of us take?</h2>
+      <div class="options">
+        <div class="option" data-choice="A">A. CHEM 152</div>
+        <div class="option" data-choice="B">B. ANTH 215</div>
+        <div class="option" data-choice="C">C. NURS 301</div>
+        <div class="option" data-choice="D">D. MUSIC 162</div>
+      </div>
+    </div>
+
+    <!-- Question 6 -->
+    <div class="question-card" data-correct="C">
+      <h2>Where was our first kiss?</h2>
+      <div class="options">
+        <div class="option" data-choice="A">A. University District</div>
+        <div class="option" data-choice="B">B. Northgate</div>
+        <div class="option" data-choice="C">C. Queen Anne</div>
+        <div class="option" data-choice="D">D. Magnolia</div>
+      </div>
+    </div>
+
+  </div>
+
+  <button id="confirm-btn">Confirm</button>
+
+  <script src="step1.js"></script>
+</body>
+</html>
+
+<script>
+  const overlay = document.getElementById("intro-overlay");
+  const closeBtn = document.querySelector(".close-btn");
+
+  closeBtn.addEventListener("click", () => {
+    overlay.classList.add("fade-out");
+  });
+</script>

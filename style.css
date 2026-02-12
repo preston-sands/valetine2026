@@ -1,0 +1,127 @@
+/* ---------- CUSTOM FONTS ---------- */
+
+@font-face {
+  font-family: "Signature";
+  src: url("Rosaline-Regular.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Pixel";
+  src: url("Pixelcastle-Regular.otf") format("opentype");
+  font-weight: normal;
+  font-style: normal;
+}
+
+/* ---------- PAGE BACKGROUND ---------- */
+
+body {
+  margin: 0;
+  height: 100vh;
+  font-family: 'Arial', sans-serif;
+
+  background-image: url("background.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  position: relative;
+}
+
+/* Pastel pink overlay */
+body::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: rgba(255, 182, 193, 0.5); /* adjust opacity here */
+  z-index: 0;
+}
+
+/* Ensure content is above overlay */
+.card,
+.question-area {
+  position: relative;
+  z-index: 1;
+}
+
+/* ---------- CARD ---------- */
+
+
+.card {
+  width: 20vmax;
+  height: 20vmax;
+  border-radius: 1vmax;
+
+  background-image: url("pixelart.png");
+  background-size: cover;      /* change to 90% if you want padding */
+  background-position: center;
+  background-repeat: no-repeat;
+  background-color: white;
+
+  border: .48vmax solid white;
+  image-rendering: pixelated;
+}
+
+/* ---------- QUESTION + BUTTONS ---------- */
+
+.question-area {
+  margin-top: 0.5vmax;
+  text-align: center;
+}
+
+.question-area h1 {
+  margin-bottom: -3.5vmax;
+  font-family: "Pixel", cursive;
+  font-size: 2vmax;
+}
+
+.question-area h2 {
+  margin-bottom: 2vmax;
+  font-family: "Signature", cursive;
+  font-size: 3.5vmax;
+  color: #ff4d6d;
+}
+
+/* ---------- BUTTONS ---------- */
+
+.buttons {
+  display: flex;
+  justify-content: center;
+  gap: 1vmax;
+}
+
+.buttons button {
+  min-width: 140px;   /* ensures same width */
+  padding: 14px 0;    /* vertical padding only */
+  font-size: 20px;
+  font-family: "Pixel", sans-serif;
+
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* Both buttons same base style */
+.buttons button {
+  background-color: #ff4d6d;
+  color: white;
+  border: 6px solid white;
+}
+
+/* Hover effect */
+.buttons button:hover {
+  background-color: white;
+  color: black;
+}
+
+#no-btn {
+  position: relative;
+}

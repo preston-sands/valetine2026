@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Valentine?</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+
+  <div class="card"></div>
+
+  <div class="question-area">
+    <h1>Will you be my</h1>
+    <h2>Valentine?</h2>
+    <div class="buttons">
+      <button id="yes-btn" onclick="location.href='step1.html'">Yes</button>
+      <button id="no-btn" onclick="location.href='no.html'">No</button>
+    </div>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById("no-btn");
+
+    noBtn.addEventListener("mouseenter", () => {
+        const buttonRect = noBtn.getBoundingClientRect();
+
+        const padding = 20;          // distance from screen edges
+        const minDistance = 120;     // minimum jump distance
+        const maxX = window.innerWidth - buttonRect.width - padding;
+        const maxY = window.innerHeight - buttonRect.height - padding;
+
+        let x, y;
+
+        do {
+        x = Math.random() * maxX;
+        y = Math.random() * maxY;
+        } while (
+        Math.abs(x - buttonRect.left) < minDistance &&
+        Math.abs(y - buttonRect.top) < minDistance
+        );
+
+        noBtn.style.position = "fixed";
+        noBtn.style.left = `${x}px`;
+        noBtn.style.top = `${y}px`;
+    });
+    </script>
+    <script src="no.js"></script>
+</body>
+</html>

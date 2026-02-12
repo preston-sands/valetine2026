@@ -1,0 +1,268 @@
+/* ---------- CUSTOM FONTS ---------- */
+
+@font-face {
+  font-family: "Signature";
+  src: url("Rosaline-Regular.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Pixel";
+  src: url("Pixelcastle-Regular.otf") format("opentype");
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Gravity";
+  src: url("Gravity.ttf") format("truetype");
+}
+
+/* ---------- PAGE ---------- */
+
+body {
+  margin: 0;
+  height: 100vh;
+  font-family: 'Pixel', sans-serif;
+
+  background-image: url("background.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  position: relative;
+}
+
+body::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: rgba(255, 182, 193, 0.75);
+  z-index: 0;
+}
+
+.title,
+.subtitle,
+.questions-container,
+#confirm-btn {
+  position: relative;
+  z-index: 1;
+}
+
+/* ---------- INTRO OVERLAY ---------- */
+
+.title {
+  font-family: "Signature", cursive;
+  font-size: 2.6vmax;
+  margin-bottom: 2vmax;
+}
+
+#intro-overlay {
+  position: fixed;
+  inset: 0;
+
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(6px);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  z-index: 999;
+}
+
+/* ---------- MODAL ---------- */
+
+.intro-modal {
+  position: relative;
+
+  background: white;
+  border-radius: clamp(14px, 1.5vmax, 22px);
+
+  padding: clamp(20px, 2vmax, 36px);
+  width: min(90vw, 520px);
+
+  text-align: center;
+  box-shadow: 0 25px 60px rgba(0,0,0,0.3);
+}
+
+/* ---------- MODAL TEXT ---------- */
+
+.intro-modal h1 {
+  font-family: "Pixel", cursive;
+  font-size: clamp(24px, 2.6vmax, 36px);
+  margin-bottom: 1rem;
+}
+
+.intro-modal p {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont,
+               "Segoe UI", Arial, sans-serif;
+  font-weight: 600;
+
+  font-size: clamp(14px, 1.2vmax, 18px);
+  line-height: 1.5;
+  margin-bottom: 1rem;
+}
+
+.intro-modal .hint {
+  font-size: clamp(12px, 1vmax, 16px);
+  opacity: 0.75;
+}
+
+/* ---------- CLOSE BUTTON ---------- */
+
+.close-btn {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+
+  background: none;
+  border: none;
+
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1;
+
+  cursor: pointer;
+  color: #ff4d6d;
+
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.close-btn:hover {
+  transform: scale(1.2);
+  color: black;
+}
+
+/* ---------- FADE OUT ---------- */
+
+#intro-overlay.fade-out {
+  animation: fadeOut 0.4s ease forwards;
+}
+
+@keyframes fadeOut {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+/* ---------- HEADERS ---------- */
+
+.title {
+  font-size: 2.4vmax;
+  margin-bottom: 1.2vmax;
+  font-family: "Signature", cursive;
+}
+
+/* ---------- QUESTIONS GRID ---------- */
+
+.questions-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(2, auto);
+
+  gap: clamp(12px, 1.2vmax, 24px);
+
+  width: 100%;
+  max-width: 1100px;
+}
+
+.question-card {
+  background: white;
+  border-radius: clamp(10px, 1vmax, 16px);
+  padding: clamp(12px, 1.2vmax, 20px);
+
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+
+  display: flex;
+  flex-direction: column;
+}
+
+.question-card h2 {
+  font-size: 0.8vmax;
+  line-height: 1.4;
+  height: calc(1.4em * 2); /* exactly 2 lines */
+  margin-bottom: 0.6vmax;
+
+  display: flex;
+  align-items: flex-start;
+}
+
+/* ---------- OPTIONS ---------- */
+
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4vmax;
+}
+
+.option {
+  border: 3px solid #ff4d6d;
+  border-radius: 12px;
+  padding: 0.4vmax 0.6vmax;
+  cursor: pointer;
+
+  transition: background-color 0.2s ease, color 0.2s ease;
+
+  /* 🔑 Built-in bold sans-serif for numbers */
+  font-family: system-ui, -apple-system, BlinkMacSystemFont,
+               "Segoe UI", Arial, sans-serif;
+  font-weight: 700;
+  font-size: 0.6vmax;
+}
+
+.option:hover {
+  background-color: #ffe1e8;
+}
+
+.option.selected {
+  background-color: #ff4d6d;
+  color: white;
+}
+
+/* ---------- CONFIRM BUTTON ---------- */
+
+#confirm-btn {
+  margin-top: 35px;
+  padding: 16px 40px;
+
+  font-size: 22px;
+  font-family: "Pixel", sans-serif;
+  font-weight: 700;
+
+  border-radius: 30px;
+  border: 6px solid white;
+  background-color: #ff4d6d;
+  color: white;
+
+  cursor: pointer;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+#confirm-btn:hover {
+  background-color: white;
+  color: black;
+}
+
+/* ---------- SUBTITLE ---------- */
+
+.subtitle {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont,
+               "Segoe UI", Arial, sans-serif;
+  font-weight: 600;
+
+  font-size: 1vmax;
+  color: #000000;
+
+  margin-bottom: 1vmax;
+  margin-top: -1vmax;
+  text-align: center;
+  max-width: 800px;
+}

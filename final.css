@@ -1,0 +1,146 @@
+/* ---------- CUSTOM FONTS ---------- */
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+@font-face {
+  font-family: "Signature";
+  src: url("Rosaline-Regular.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Pixel";
+  src: url("Pixelcastle-Regular.otf") format("opentype");
+  font-weight: normal;
+  font-style: normal;
+}
+
+/* ---------- FONTS ---------- */
+
+@font-face {
+  font-family: "Signature";
+  src: url("Rosaline-Regular.ttf") format("truetype");
+}
+
+/* ---------- PAGE ---------- */
+
+html, body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+body {
+  background-image: url("background.png");
+  background-size: cover;
+  background-position: center;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  font-family: system-ui, -apple-system, BlinkMacSystemFont,
+               "Segoe UI", Arial, sans-serif;
+  position: relative;
+}
+
+/* Soft overlay */
+body::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 182, 193, 0.5);
+  z-index: 0;
+}
+
+/* ---------- CONTENT ---------- */
+
+/* ---------- CARD ---------- */
+
+.card {
+  background: white;
+  padding: 3vmax 4vmax;
+  border-radius: 1.2vmax;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+  text-align: center;
+}
+
+/* Ensure card is above overlay */
+.card {
+  position: relative;
+  z-index: 1;
+}
+
+.title {
+  font-family: "Signature", cursive;
+  font-size: 4vmax;
+  margin: 0;
+}
+
+.subtitle {
+  font-size: 1.8vmax;
+  margin-top: 1vmax;
+}
+
+/* ---------- BUTTON ---------- */
+
+#celebrate-btn {
+  margin-top: 2vmax;
+  padding: 16px 40px;
+
+  font-size: 22px;
+  font-family: "Pixel", sans-serif;
+  font-weight: 700;
+
+  border-radius: 30px;
+  border: 6px solid white;
+  background-color: #ff4d6d;
+  color: white;
+
+  cursor: pointer;
+  transition: background-color 0.25s ease, color 0.25s ease;
+  z-index: 4;
+}
+
+#celebrate-btn:hover {
+  transform: scale(1.05);
+  background-color: #ff6b86;
+}
+
+/* ---------- HEARTS ---------- */
+
+#hearts-container {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 2;
+}
+
+.heart {
+  position: absolute;
+  bottom: -40px;
+  font-size: 24px;
+  animation: floatUp linear forwards;
+  opacity: 0.9;
+}
+
+@keyframes floatUp {
+  from {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-110vh) scale(1.6);
+    opacity: 0;
+  }
+}
